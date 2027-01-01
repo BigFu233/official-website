@@ -1,0 +1,64 @@
+/* 天元赛记官网 · 设计令牌
+ * 视觉语言：新粗野主义（参考 xotoe.com）——高饱和撞色、3px 墨线、硬投影、粗体展示字
+ */
+:root {
+  /* 色彩 */
+  --ink: #020202;
+  --paper: #FFFFFF;
+  --tint: #FFF6EC;
+  --orange: #EF6B32;
+  --yellow: #FFC700;
+  --red: #C42F2F;
+  --blue: #69D3FA;
+  --green: #5CF1A4;
+  --purple: #86318D;
+  --body: #3A3939;
+
+  /* 字体 */
+  --font-display: "Clash Display", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Archivo", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* 字号 */
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --size-h1: clamp(40px, 5.8vw, 70px);
+  --size-h2: clamp(28px, 3.9vw, 52px);
+  --size-h3: clamp(18px, 1.6vw, 22px);
+
+  /* 线与圆角 */
+  --bw: 3px;
+  --line: 3px solid var(--ink);
+  --line-thin: 2px solid var(--ink);
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* 硬投影 */
+  --sh-1: 3px 3px 0 var(--ink);
+  --sh-2: 4px 4px 0 var(--ink);
+  --sh-3: 6px 6px 0 var(--ink);
+  --sh-4: 8px 8px 0 var(--ink);
+  --sh-5: 10px 10px 0 var(--ink);
+
+  /* 布局 */
+  --container: 1080px;
+  --container-narrow: 780px;
+  --gutter: 24px;
+  --header-h: 72px;
+
+  /* 动效曲线（与 motion.css 呼应） */
+  --curve-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --curve-decelerate: cubic-bezier(0, 0, 0.4, 1);
+  --curve-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --dur-color: 100ms;
+  --dur-small: 150ms;
+  --dur-local: 200ms;
+  --dur-complex: 300ms;
+  --dur-screen: 350ms;
+}

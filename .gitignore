@@ -1,0 +1,10 @@
+# 系统与工具产物
+.DS_Store
+.screenshots/
+.trae-html-share-packages/
+
+# 设计参考库（Figma 导出，不属于官网运行文件）
+HarmonyOS Component Library/
+
+# 旧版单文件草稿
+index 2.html

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天元赛记 · 体育课堂比赛管理系统</title>
+  <meta name="description" content="天元赛记是面向天元公学校区场景的体育课堂比赛管理系统：覆盖赛事组织、报名、编排、执裁、成绩、积分、申诉与数据留痕，支持单机部署。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C42F2F'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23fff'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 图标库 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3.5" y="4" width="6.5" height="5" rx="1.4"/><rect x="14" y="15" width="6.5" height="5" rx="1.4"/><path d="M10 6.5h4.2a2 2 0 0 1 2 2V15"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8"/><circle cx="17" cy="9" r="2.4"/><path d="M15.4 14.8c2.5-.4 4.4 1 5.1 3.7"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v4.2a5 5 0 0 1-10 0z"/><path d="M7 6H4.4a2.4 2.4 0 0 0 2.4 2.4M17 6h2.6A2.4 2.4 0 0 1 17 8.4"/><path d="M12 13.2v3.6M8.5 20h7M10 16.8h4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 5.8v5.6c0 4.4-2.9 7.4-7 8.9-4.1-1.5-7-4.5-7-8.9V5.8z"/><path d="m8.8 11.6 2.2 2.3 4.2-4.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.2" width="15" height="9.8" rx="2.2"/><path d="M8.5 10.2V7.8a3.5 3.5 0 0 1 7 0v2.4M12 14.4v2.2"/></symbol>
+      <symbol id="i-usercheck" viewBox="0 0 24 24"><circle cx="9.6" cy="8" r="3.2"/><path d="M3.8 19.6c.7-3.2 3-4.9 5.8-4.9 1 0 1.9.2 2.7.6"/><path d="m14.8 17.3 1.8 1.8 3.4-3.5"/></symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 7.2h16V20H4z"/><path d="M3 3.8h18v3.4H3z"/><path d="M9.4 11.6h5.2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- 顶栏 -->
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="天元赛记 首页">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/></svg>
+        </span>
+        <span class="brand__name">天元赛记</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="站点导航">
+        <a class="nav__link" href="#features">功能特色</a>
+        <a class="nav__link" href="#how">三步开始</a>
+        <a class="nav__link" href="#roles">三端协同</a>
+        <a class="nav__link" href="#app">界面一览</a>
+        <a class="nav__link" href="#security">安全运维</a>
+        <a class="nav__link" href="#faq">常见问题</a>
+        <a class="btn btn--sm btn--white nav__cta" data-cta href="#">进入系统</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--sm btn--white header__cta" data-cta href="#">进入系统</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__eyebrow" data-reveal>体育课堂比赛管理系统</p>
+          <h1 class="hero__title" id="hero-title" data-reveal style="--i:1">把每一次起跑，<br><span class="hl">都写成风景。</span></h1>
+          <p class="hero__kicker" data-reveal style="--i:2">校内体育赛事，从报名到归档</p>
+          <p class="hero__lede" data-reveal style="--i:3">面向天元公学校区场景，把校内体育赛事的组织、报名、编排、执裁、成绩、积分、申诉与数据留痕，收拢到一个可单机部署的 Web 系统里。</p>
+          <div class="hero__ctas" data-reveal style="--i:4">
+            <a class="btn btn--accent btn--lg" data-cta href="#">进入系统
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--lg btn--white" href="#features">了解功能</a>
+          </div>
+        </div>
+        <div class="hero__visual" data-reveal style="--i:2">
+          <!-- 产品主图占位：留空，后续直接替换 -->
+          <div class="ph ph--hero" role="img" aria-label="产品主图占位">
+            <span class="ph__label">产品主图</span>
+            <span class="ph__note">占位 · 建议 800 × 1066</span>
+          </div>
+          <span class="sticker sticker--a" aria-hidden="true">赛</span>
+          <span class="sticker sticker--b" aria-hidden="true">记</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能特色 -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="head head--center" data-reveal>
+          <p class="eyebrow">WHY · 系统概要</p>
+          <h2 id="features-title">一套系统，覆盖校内赛事全流程。</h2>
+          <p class="head__lede">从第一张报名表到最后一次归档，数据只录一次，三端各自清晰。</p>
+        </header>
+
+        <div class="features">
+          <article class="feature feature--red" data-reveal>
+            <div class="feature__inner">
+              <span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="#i-flow"/></svg></span>
+              <h3>赛事全流程</h3>
+              <p>从赛事创建、报名审核、自动分组、赛程编排，到现场执裁、成绩复核、发布归档，七个状态一路推进，每一步都有记录。</p>
+            </div>
+          </article>
+          <article class="feature feature--yellow" data-reveal style="--i:1">
+            <div class="feature__inner">
+              <span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+              <h3>三端协同</h3>
+              <p>学生、教师、裁判共用同一份赛事数据，入口按岗位划分；菜单按权限点渲染，服务端逐个接口校验。</p>
+            </div>
+          </article>
+          <article class="feature feature--purple" data-reveal style="--i:2">
+            <div class="feature__inner">
+              <span class="feature__icon" aria-hidden="true"><svg class="icon"><use href="#i-trophy"/></svg></span>
+              <h3>两套积分</h3>
+              <p>名次积分榜随成绩发布实时重算；参与积分独立记录实际参赛，按六级赛事级别计分，流水只追加、纠错用冲销。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 为什么做天元赛记 -->
+    <section class="section section--tint" id="story" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__copy">
+          <header class="head head--left" data-reveal>
+            <p class="eyebrow">WHY IT EXISTS · 为什么做天元赛记</p>
+            <h2 id="story-title">校内赛事，不该散落在表格和群聊里。</h2>
+          </header>
+          <div class="prose" data-reveal style="--i:1">
+            <p>从报名表到赛程表，从裁判记录到成绩汇总，校内体育赛事的每个环节都在产生数据，也都在被反复搬运。信息对不上、版本满天飞，最后总要有人熬夜核对。</p>
+            <p>天元赛记把组织、报名、编排、执裁、成绩、积分、申诉与留痕收拢到一个系统里：赛事按状态一步步推进，谁在什么时间改了什么，都能回溯。</p>
+            <p>底层只有一份赛事数据。学生看到自己的赛程与成绩，教师掌握编排与发布，裁判只在授权范围内录入——权限按岗位划分，边界留在服务端。</p>
+          </div>
+        </div>
+        <div class="story__visual" data-reveal style="--i:2">
+          <!-- 产品图占位：留空 -->
+          <div class="ph ph--wide" role="img" aria-label="产品界面图占位">
+            <span class="ph__label">产品界面图</span>
+            <span class="ph__note">占位 · 建议 1200 × 900</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三步开始 -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container how__grid">
+        <div>
+          <header class="head head--left" data-reveal>
+            <p class="eyebrow">HOW IT WORKS · 三步开始</p>
+            <h2 id="how-title">三步，开始第一场比赛。</h2>
+          </header>
+          <ol class="steps">
+            <li class="step" data-reveal>
+              <span class="step__num" aria-hidden="true">1</span>
+              <div>
+                <h3>选择身份</h3>
+                <p>学生用 6 位学号，教师用 T + 6 位教师编号；登录后按岗位进入各自的工作台，没权限的入口不会出现。</p>
+              </div>
+            </li>
+            <li class="step" data-reveal style="--i:1">
+              <span class="step__num" aria-hidden="true">2</span>
+              <div>
+                <h3>报名或编排</h3>
+                <p>学生提交个人或团体报名；教师创建赛事、导入名册（.xlsx / .csv），按顺序、校区、性别与偏好自动分组并生成赛程。</p>
+              </div>
+            </li>
+            <li class="step" data-reveal style="--i:2">
+              <span class="step__num" aria-hidden="true">3</span>
+              <div>
+                <h3>执裁、复核与发布</h3>
+                <p>裁判在授权赛事与有效期内录入成绩；教师复核后发布，名次积分榜与参与积分随之重算，学生可查询并发起申诉。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <figure class="how__visual" data-reveal style="--i:2">
+          <!-- 产品图占位：留空 -->
+          <div class="ph ph--phone" role="img" aria-label="产品图占位">
+            <span class="ph__label">产品图占位</span>
+            <span class="ph__note">建议 800 × 1300</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 三端协同 -->
+    <section class="section section--tint" id="roles" aria-labelledby="roles-title">
+      <div class="container">
+        <header class="head head--center" data-reveal>
+          <p class="eyebrow">ROLES · 三端协同</p>
+          <h2 id="roles-title">三个角色，一份数据。</h2>
+          <p class="head__lede">每个人只看自己该看的，也只做自己该做的。</p>
+        </header>
+
+        <div class="tips">
+          <article class="tip tip--blue" data-reveal>
+            <div class="tip__ph" role="img" aria-label="产品图占位">产品图占位</div>
+            <span class="tip__num">01 · 学生端</span>
+            <h3>报名、查询与申诉</h3>
+            <p>报名参赛，查看赛程、成绩、名次积分榜与参与积分；在线课堂、场地预约与动作视觉分析，视频不上传。</p>
+          </article>
+          <article class="tip tip--yellow" data-reveal style="--i:1">
+            <div class="tip__ph" role="img" aria-label="产品图占位">产品图占位</div>
+            <span class="tip__num">02 · 教师端</span>
+            <h3>编排、复核与发布</h3>
+            <p>管理赛事状态机，导入名册，自动分组与赛程编排，复核并发布成绩；体测统计、规程管理与数据导出。</p>
+          </article>
+          <article class="tip tip--red" data-reveal style="--i:2">
+            <div class="tip__ph" role="img" aria-label="产品图占位">产品图占位</div>
+            <span class="tip__num">03 · 裁判端</span>
+            <h3>授权范围内现场执裁</h3>
+            <p>授权限定赛事与有效期；支持球类比分、球拍类 BO3 / BO5 / BO7 与操舞评分，平板计分板 /pad 现场记分。</p>
+          </article>
+          <article class="tip tip--green" data-reveal style="--i:3">
+            <div class="tip__ph" role="img" aria-label="产品图占位">产品图占位</div>
+            <span class="tip__num">04 · 运维与安全</span>
+            <h3>把边界留在服务端</h3>
+            <p>强制 HTTPS、应用层加密、登录防护与单会话策略；实例锁与写队列、每日备份，审计日志只增不删。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 界面一览 -->
+    <section class="section section--yellow" id="app" aria-labelledby="app-title">
+      <div class="container showcase__grid">
+        <div class="showcase__copy">
+          <header class="head head--left" data-reveal>
+            <p class="eyebrow">INSIDE · 界面一览</p>
+            <h2 id="app-title">同一份数据，<br>三端各自清晰。</h2>
+          </header>
+          <p class="showcase__lede" data-reveal style="--i:1">报名、编排、执裁、成绩与积分落在同一份数据上，每个角色只看到与自己相关的那一部分。界面截图待补，右侧区域留空，可直接替换为产品截图。</p>
+          <ul class="verdicts" data-reveal style="--i:2">
+            <li class="verdict"><b>成绩</b>复核与发布</li>
+            <li class="verdict"><b>名次</b>积分榜实时重算</li>
+            <li class="verdict"><b>参与</b>积分流水留痕</li>
+          </ul>
+        </div>
+        <div class="showcase__visual" data-reveal style="--i:1">
+          <!-- 产品截图占位：留空 -->
+          <div class="ph ph--shot" role="img" aria-label="产品界面截图占位">
+            <span class="ph__label">产品界面截图占位</span>
+            <span class="ph__note">占位 · 建议 1600 × 1000 · 学生端 / 教师端 / 裁判端</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 赛事状态 -->
+    <section class="section" id="states" aria-labelledby="states-title">
+      <div class="container">
+        <header class="head head--center" data-reveal>
+          <p class="eyebrow">JOURNEY · 赛事状态</p>
+          <h2 id="states-title">从草稿到归档，七步留痕。</h2>
+          <p class="head__lede">赛事按状态逐步推进，每一步都有记录。</p>
+        </header>
+
+        <ol class="timeline" data-reveal style="--i:1">
+          <li class="mile mile--yellow">
+            <span class="mile__mark" aria-hidden="true">01</span>
+            <p class="mile__when">STEP 01</p>
+            <h3>草稿</h3>
+            <p>教师创建赛事，填写名称、时间、地点与规程，尚未对外可见。</p>
+          </li>
+          <li class="mile mile--blue">
+            <span class="mile__mark" aria-hidden="true">02</span>
+            <p class="mile__when">STEP 02</p>
+            <h3>报名中</h3>
+            <p>学生提交个人或团体报名，教师在后台审核参赛资格。</p>
+          </li>
+          <li class="mile mile--green">
+            <span class="mile__mark" aria-hidden="true">03</span>
+            <p class="mile__when">STEP 03</p>
+            <h3>分组中</h3>
+            <p>按顺序、校区、性别与偏好自动分组，生成对阵与赛程。</p>
+          </li>
+          <li class="mile mile--orange">
+            <span class="mile__mark" aria-hidden="true">04</span>
+            <p class="mile__when">STEP 04</p>
+            <h3>进行中</h3>
+            <p>裁判在授权范围内现场执裁，平板计分板同步记录比分。</p>
+          </li>
+          <li class="mile mile--purple">
+            <span class="mile__mark" aria-hidden="true">05</span>
+            <p class="mile__when">STEP 05</p>
+            <h3>成绩复核</h3>
+            <p>成绩提交后进入复核，确认无误才对外发布。</p>
+          </li>
+          <li class="mile mile--red">
+            <span class="mile__mark" aria-hidden="true">06</span>
+            <p class="mile__when">STEP 06</p>
+            <h3>已发布</h3>
+            <p>成绩、名次积分榜与参与积分实时重算，学生可查询与申诉。</p>
+          </li>
+          <li class="mile mile--tint">
+            <span class="mile__mark" aria-hidden="true">07</span>
+            <p class="mile__when">STEP 07</p>
+            <h3>归档</h3>
+            <p>赛事数据完整留存，审计日志只增不删，随时可回溯。</p>
+          </li>
+        </ol>
+        <p class="timeline__hint" aria-hidden="true">← 左右滑动查看全部状态 →</p>
+      </div>
+    </section>
+
+    <!-- 安全与运维 -->
+    <section class="section section--tint" id="security" aria-labelledby="security-title">
+      <div class="container">
+        <header class="head head--left" data-reveal>
+          <p class="eyebrow">SECURITY · 安全与运维</p>
+          <h2 id="security-title">安全边界，留在服务端。</h2>
+          <p class="head__lede">菜单按权限点渲染只是体验，真正的边界是每个接口独立校验权限与数据范围。</p>
+        </header>
+
+        <div class="sec-grid">
+          <article class="sec-card" data-reveal>
+            <span class="sec-card__icon sec-card__icon--blue" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <div>
+              <h3>强制 HTTPS</h3>
+              <p>TLS 1.2+ 与 HSTS，生产环境只接受 HTTPS 访问。</p>
+            </div>
+          </article>
+          <article class="sec-card" data-reveal style="--i:1">
+            <span class="sec-card__icon sec-card__icon--yellow" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+            <div>
+              <h3>应用层加密</h3>
+              <p>敏感接口使用 RSA-OAEP + AES-256-GCM 加密传输。</p>
+            </div>
+          </article>
+          <article class="sec-card" data-reveal style="--i:2">
+            <span class="sec-card__icon sec-card__icon--green" aria-hidden="true"><svg class="icon"><use href="#i-usercheck"/></svg></span>
+            <div>
+              <h3>登录防护</h3>
+              <p>图形验证码、IP 限频、邮箱验证码与单会话策略。</p>
+            </div>
+          </article>
+          <article class="sec-card" data-reveal style="--i:3">
+            <span class="sec-card__icon sec-card__icon--red" aria-hidden="true"><svg class="icon"><use href="#i-archive"/></svg></span>
+            <div>
+              <h3>留痕与备份</h3>
+              <p>审计日志只增不删；赛事数据每日备份，写队列原子落盘。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack" data-reveal>
+          <span class="stack__label">技术栈</span>
+          <ul class="stack__list">
+            <li>Node.js ≥ 18</li>
+            <li>Express 4</li>
+            <li>原生 HTML · CSS · ES6+</li>
+            <li>单文件 JSON + 写队列</li>
+            <li>MediaPipe Pose Landmarker</li>
+            <li>systemd · Nginx · Certbot</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 开始使用 -->
+    <section class="cta" id="start" aria-labelledby="start-title">
+      <div class="container cta__grid">
+        <div class="cta__visual" data-reveal>
+          <!-- 产品图占位：留空 -->
+          <div class="ph ph--cta" role="img" aria-label="产品图占位">
+            <span class="ph__label">产品图占位</span>
+            <span class="ph__note">方形 · 1 : 1</span>
+          </div>
+        </div>
+        <div class="cta__copy">
+          <header class="head head--left head--on-dark" data-reveal>
+            <p class="eyebrow">GET STARTED · 开始使用</p>
+            <h2 id="start-title">准备好开始第一场比赛了吗？</h2>
+          </header>
+          <p class="cta__lede" data-reveal style="--i:1">从报名到归档，天元赛记把校内体育赛事收拢到一个可单机部署的 Web 系统里。</p>
+          <div class="cta__actions" data-reveal style="--i:2">
+            <a class="btn btn--accent btn--lg" data-cta href="#">进入系统
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--lg btn--white" href="#faq">查看常见问题</a>
+          </div>
+          <p class="cta__fine" data-reveal style="--i:3">单机部署 · 数据每日备份 · 审计日志只增不删</p>
+          <ul class="stats" data-reveal style="--i:4">
+            <li class="stat"><b>3</b><span>端协同</span></li>
+            <li class="stat"><b>7</b><span>赛事状态</span></li>
+            <li class="stat"><b>2</b><span>套积分</span></li>
+            <li class="stat"><b>1</b><span>台单机部署</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <header class="head head--center" data-reveal>
+          <p class="eyebrow">FAQ · 常见问题</p>
+          <h2 id="faq-title">常见问题，一次说清。</h2>
+        </header>
+
+        <div class="faq">
+          <details data-reveal>
+            <summary><span>天元赛记是什么？</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p>天元赛记是面向天元公学校区场景的体育课堂比赛管理系统，覆盖赛事组织、报名、编排、执裁、成绩、积分、申诉与数据留痕，支持单机部署。</p>
+          </details>
+          <details data-reveal>
+            <summary><span>三个角色怎么协同？</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p>学生报名与查询，教师建赛事、编排与发布，裁判在授权范围内录入成绩；三端共用同一份赛事数据，菜单按权限点渲染，服务端逐个接口校验权限与数据范围。</p>
+          </details>
+          <details data-reveal>
+            <summary><span>两套积分有什么区别？</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p>赛事名次积分榜随成绩发布实时重算；个人参与积分独立记录实际参赛，按小组赛到跨校区赛六级赛事级别计分，流水只追加，纠错使用冲销而不是修改历史。</p>
+          </details>
+          <details data-reveal>
+            <summary><span>对成绩有异议怎么办？</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p>成绩发布后学生可发起申诉，受理后进入终审；终审改分会写入审计日志，名次积分榜随之重算，全过程可回溯。</p>
+          </details>
+          <details data-reveal>
+            <summary><span>需要什么部署环境？</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p>单进程、单机部署：Node.js ≥ 18 与 Express 4，单文件 JSON 存储配合写队列原子落盘；Nginx 与 Certbot 提供 HTTPS，systemd 托管服务与备份定时任务。</p>
+          </details>
+          <details data-reveal>
+            <summary><span>数据安全怎么保障？</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p>强制 HTTPS（TLS 1.2+、HSTS），敏感接口使用 RSA-OAEP + AES-256-GCM 应用层加密；配合图形验证码、IP 限频、邮箱验证码与单会话策略。审计日志只增不删，赛事数据每日备份。</p>
+          </details>
+          <details data-reveal>
+            <summary><span>动作视觉分析会上传视频吗？</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p>不会。动作分析使用 MediaPipe Pose Landmarker 在浏览器内本地推理，视频不上传。</p>
+          </details>
+          <details data-reveal>
+            <summary><span>如何验证系统可靠性？</span><span class="faq__plus" aria-hidden="true">+</span></summary>
+            <p>最近一轮记录：功能回归 64/64、权限回归 44/44、UI 回归 51/51、数据库安全套件 103/105（2 项按配置跳过）；实际结果以本地 npm test 与 npm run test:ui 为准。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container footer__main">
+      <span class="footer__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/></svg>
+      </span>
+      <h2 class="footer__title">把下一场比赛，交给天元赛记。</h2>
+      <p class="footer__lead">体育课堂比赛管理系统 · 天元公学校区</p>
+      <a class="btn btn--accent btn--lg" data-cta href="#">进入系统
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+    <div class="container footer__bar">
+      <span class="footer__brand">天元赛记</span>
+      <span>© <span data-year>2026</span> 天元赛记 · 体育课堂比赛管理系统</span>
+      <span>单机部署 · 数据留痕</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
